@@ -4,7 +4,8 @@ import java.sql.*;
 
 public class JDBCDemo {
 
-	public static void main(String[] args) throws SQLException {
+	
+	public void readRecords() throws Exception {
 		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
 		String userName = "root";
 		String passWord = "root";
@@ -22,11 +23,32 @@ public class JDBCDemo {
 			System.out.println("Name is:" + rs.getString(2));
 			System.out.println("Salary is:" + rs.getInt(3));
 		}
-		
-		
-		
+	
 		rs.close();
+	}
+	
+	
+	public void insertRecords() throws Exception{
+		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
+		String userName = "root";
+		String passWord = "root";
+		String query = "insert into employee values(5,'Rakesh',430000)";
 		
+		Connection con = DriverManager.getConnection(url,userName,passWord); 
+		
+		Statement st = con.createStatement();
+		
+		//executeUpdate() => INSERT, UPDATE, DELETE	, it returns Number of affected rows
+		int rows = st.executeUpdate(query); 
+		
+		System.out.println("the Number Of Rows Affected :" +rows);
+	
+	}
+	
+
+	public static void main(String[] args) throws Exception  {
+		JDBCDemo demo = new JDBCDemo();
+		demo.insertRecords();
 	}
 
 }
