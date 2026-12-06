@@ -42,7 +42,6 @@ public class JDBCDemo {
 		int rows = st.executeUpdate(query); 
 		
 		System.out.println("the Number Of Rows Affected :" +rows);
-	
 	}
 	
 
@@ -50,5 +49,5 @@ public class JDBCDemo {
 		JDBCDemo demo = new JDBCDemo();
 		demo.insertRecords();
 	}
-
+	
 }
