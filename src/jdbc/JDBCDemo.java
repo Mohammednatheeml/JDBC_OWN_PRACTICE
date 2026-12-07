@@ -142,9 +142,30 @@ public class JDBCDemo {
 		
 		System.out.println("the Number Of Rows Affected :" +rows);
 	}
+	
+	
+	public void CallStoredProcedure() throws Exception{
+		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
+		String userName = "root";
+		String passWord = "root";
+		
+		Connection conn = DriverManager.getConnection(url, userName, passWord);
+		CallableStatement cst = conn.prepareCall("{call getemp()}");
+		ResultSet rs = cst.executeQuery(); 
+		
+		while(rs.next()) {
+			System.out.println("Id is:" + rs.getInt(1));
+			System.out.println("Name is:" + rs.getString(2));
+			System.out.println("Salary is:" + rs.getInt(3));
+			System.out.println(" ");
+		}
+	
+		rs.close();
+		
+	}
 	public static void main(String[] args) throws Exception  {
 		JDBCDemo demo = new JDBCDemo();
-		demo.update();
+		demo.CallStoredProcedure();
 	}
 	
 	
