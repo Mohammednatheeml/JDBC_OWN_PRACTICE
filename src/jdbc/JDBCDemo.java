@@ -22,6 +22,7 @@ public class JDBCDemo {
 			System.out.println("Id is:" + rs.getInt(1));
 			System.out.println("Name is:" + rs.getString(2));
 			System.out.println("Salary is:" + rs.getInt(3));
+			System.out.println(" ");
 		}
 	
 		rs.close();
@@ -68,10 +69,34 @@ public class JDBCDemo {
 		System.out.println("the Number Of Rows Affected :" +rows);
 	}
 	
+	public void insertUsingPS() throws Exception{
+		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
+		String userName = "root";
+		String passWord = "root";
+		
+		int id = 7;
+		String name = "Rahul";
+		int salary = 440000;
+		//"insert into employee values(5,'Rakesh',430000);";
+		String query = "insert into employee values(?,?,?);";
+		
+		
+		
+		Connection con = DriverManager.getConnection(url,userName,passWord); 
+		PreparedStatement ps = con.prepareStatement(query);
+		ps.setInt(1, id);
+		ps.setString(2, name);
+		ps.setInt(3, salary);
+		
+		int rows = ps.executeUpdate();
+		
+		
+		System.out.println("the Number Of Rows Affected :" +rows);
+	}
 
 	public static void main(String[] args) throws Exception  {
 		JDBCDemo demo = new JDBCDemo();
-		demo.insertRecordVar();
+		demo.insertUsingPS();
 	}
 	
 	
