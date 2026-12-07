@@ -44,10 +44,35 @@ public class JDBCDemo {
 		System.out.println("the Number Of Rows Affected :" +rows);
 	}
 	
+	public void insertRecordVar() throws Exception{
+		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
+		String userName = "root";
+		String passWord = "root";
+		
+		int id = 6;
+		String name = "Preethi";
+		int salary = 340000;
+		//"insert into employee values(5,'Rakesh',430000);";
+		String query = "insert into employee values(" +id + ",'" +name+"',"+salary+");";
+		
+		
+		
+		
+		Connection con = DriverManager.getConnection(url,userName,passWord); 
+		
+		Statement st = con.createStatement();
+		
+		//executeUpdate() => INSERT, UPDATE, DELETE	, it returns Number of affected rows
+		int rows = st.executeUpdate(query); 
+		
+		System.out.println("the Number Of Rows Affected :" +rows);
+	}
+	
 
 	public static void main(String[] args) throws Exception  {
 		JDBCDemo demo = new JDBCDemo();
-		demo.insertRecords();
+		demo.insertRecordVar();
 	}
+	
 	
 }
