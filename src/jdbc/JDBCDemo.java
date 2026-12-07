@@ -121,9 +121,30 @@ public class JDBCDemo {
 		
 		System.out.println("the Number Of Rows Affected :" +rows);
 	}
+	
+	public void update() throws Exception{
+		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
+		String userName = "root";
+		String passWord = "root";
+		
+		
+		String query = "update employee set salary=200000 where emp_id = 1";
+		
+		
+		
+		
+		Connection con = DriverManager.getConnection(url,userName,passWord); 
+		
+		Statement st = con.createStatement();
+		
+		//executeUpdate() => INSERT, UPDATE, DELETE	, it returns Number of affected rows
+		int rows = st.executeUpdate(query); 
+		
+		System.out.println("the Number Of Rows Affected :" +rows);
+	}
 	public static void main(String[] args) throws Exception  {
 		JDBCDemo demo = new JDBCDemo();
-		demo.delete();
+		demo.update();
 	}
 	
 	
