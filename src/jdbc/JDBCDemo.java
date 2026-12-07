@@ -99,10 +99,31 @@ public class JDBCDemo {
 		
 		System.out.println("the Number Of Rows Affected :" +rows);
 	}
-
+	
+	public void delete() throws Exception{
+		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
+		String userName = "root";
+		String passWord = "root";
+		
+		int id = 8;
+		
+		String query = "delete from employee where emp_id ="+id;
+		
+		
+		
+		
+		Connection con = DriverManager.getConnection(url,userName,passWord); 
+		
+		Statement st = con.createStatement();
+		
+		//executeUpdate() => INSERT, UPDATE, DELETE	, it returns Number of affected rows
+		int rows = st.executeUpdate(query); 
+		
+		System.out.println("the Number Of Rows Affected :" +rows);
+	}
 	public static void main(String[] args) throws Exception  {
 		JDBCDemo demo = new JDBCDemo();
-		demo.insertUsingPS();
+		demo.delete();
 	}
 	
 	
