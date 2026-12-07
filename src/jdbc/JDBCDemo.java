@@ -171,19 +171,15 @@ public class JDBCDemo {
 		int id = 6;
 		
 		Connection conn = DriverManager.getConnection(url, userName, passWord);
-		CallableStatement cst = conn.prepareCall("{call getempbyid1(?)}");
+		CallableStatement cst = conn.prepareCall("{call getempbyname(?,?)}");
 		
 		cst.setInt(1, id);
-		ResultSet rs = cst.executeQuery(); 
+		cst.registerOutParameter(2, Types.VARCHAR);
+		int row = cst.executeUpdate(); 
 		
-		while(rs.next()) {
-			System.out.println("Id is:" + rs.getInt(1));
-			System.out.println("Name is:" + rs.getString(2));
-			System.out.println("Salary is:" + rs.getInt(3));
-			System.out.println(" ");
-		}
+		System.out.println(cst.getString(2));
 	
-		rs.close();
+		conn.close();
 		
 	}
 	public static void main(String[] args) throws Exception  {
