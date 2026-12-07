@@ -1,6 +1,7 @@
 package jdbc;
 
 import java.sql.*;
+import java.util.Scanner;
 
 public class JDBCDemo {
 
@@ -70,13 +71,18 @@ public class JDBCDemo {
 	}
 	
 	public void insertUsingPS() throws Exception{
+		
+		Scanner sc = new Scanner(System.in);
 		String url = "jdbc:mysql://localhost:3306/jdbcdemo"; 
 		String userName = "root";
 		String passWord = "root";
-		
-		int id = 7;
-		String name = "Rahul";
-		int salary = 440000;
+		System.out.print("Enter Your ID:");
+		int id = sc.nextInt();
+		sc.nextLine();
+		System.out.println("Enter Your Name");
+		String name = sc.nextLine();
+		System.out.println("Enter your Salary");
+		int salary = sc.nextInt();
 		//"insert into employee values(5,'Rakesh',430000);";
 		String query = "insert into employee values(?,?,?);";
 		
